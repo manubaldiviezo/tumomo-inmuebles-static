@@ -1,0 +1,293 @@
+/* TU MOMO Inmuebles — responsive/mobile patch
+   Esta hoja se carga después del CSS compilado para corregir desbordes y mejorar UX móvil. */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  body {
+    background: #fff;
+  }
+
+  .container-px {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  header {
+    width: 100%;
+  }
+
+  header .container-px {
+    min-height: 64px;
+    gap: 10px;
+  }
+
+  header img {
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 auto;
+  }
+
+  header button[aria-label="Menú"] {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #fff8d7;
+    color: #151515;
+  }
+
+  header nav a {
+    width: 100%;
+    display: block;
+  }
+
+  /* Hero */
+  section:first-of-type .container-px {
+    padding-top: 34px !important;
+    padding-bottom: 38px !important;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 11vw, 3.15rem) !important;
+    line-height: 1.03 !important;
+    letter-spacing: -0.045em !important;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 8vw, 2.25rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  h3 {
+    line-height: 1.18 !important;
+  }
+
+  p {
+    max-width: 100%;
+  }
+
+  /* Buscador principal */
+  form {
+    max-width: 100%;
+  }
+
+  select,
+  input,
+  textarea,
+  button {
+    font-size: 16px !important; /* evita zoom automático en iOS */
+  }
+
+  select,
+  input,
+  textarea {
+    min-height: 46px;
+  }
+
+  form button[type="submit"] {
+    min-height: 48px;
+  }
+
+  /* CTAs del hero: mejor área táctil y sin desbordes */
+  section:first-of-type a.rounded-full {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Franja de insights */
+  .ticker-pause {
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ticker {
+    gap: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .ticker a {
+    font-size: 13px !important;
+  }
+
+  /* Grids y cards */
+  .grid {
+    max-width: 100%;
+  }
+
+  [class*="grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [class*="sm:grid-cols-"],
+  [class*="md:grid-cols-"],
+  [class*="lg:grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  article,
+  aside,
+  section,
+  main,
+  footer,
+  div {
+    max-width: 100%;
+  }
+
+  article.rounded-3xl,
+  aside.rounded-3xl,
+  .rounded-3xl {
+    border-radius: 22px !important;
+  }
+
+  .p-10 {
+    padding: 24px !important;
+  }
+
+  .p-8 {
+    padding: 22px !important;
+  }
+
+  .p-6 {
+    padding: 20px !important;
+  }
+
+  .p-5 {
+    padding: 18px !important;
+  }
+
+  /* Imágenes de ficha */
+  .h-\[300px\] {
+    height: 250px !important;
+  }
+
+  .h-28 {
+    height: 86px !important;
+  }
+
+  /* Botones y enlaces en cards */
+  a.inline-flex,
+  button.inline-flex,
+  button.flex,
+  a.flex {
+    max-width: 100%;
+  }
+
+  /* Modal de contacto */
+  .fixed.inset-0.z-50 {
+    align-items: end !important;
+    padding: 12px !important;
+  }
+
+  .fixed.inset-0.z-50 > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100vh - 24px) !important;
+    overflow-y: auto !important;
+    border-radius: 24px !important;
+  }
+
+  .fixed.inset-0.z-50 form {
+    padding: 18px !important;
+  }
+
+  .fixed.inset-0.z-50 textarea {
+    min-height: 86px;
+  }
+
+  /* Filtros horizontales de oportunidades */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .overflow-x-auto > a,
+  .overflow-x-auto > button {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 430px) {
+  .container-px {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 10.5vw, 2.85rem) !important;
+  }
+
+  .text-4xl,
+  .text-5xl,
+  .text-6xl {
+    word-break: normal;
+  }
+
+  .text-4xl.font-black {
+    font-size: 2rem !important;
+    line-height: 1.08 !important;
+  }
+
+  .text-3xl.font-black {
+    font-size: 1.65rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .rounded-full.px-5,
+  .rounded-full.px-4 {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container-px {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  [class*="lg:grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

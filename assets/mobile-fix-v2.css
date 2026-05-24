@@ -1,0 +1,126 @@
+/* TU MOMO - Mobile fix v2
+   Parche puntual. No toca todos los grids/flex para evitar romper el diseño. */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+/* Mejor lectura y menos riesgo de desborde en pantallas pequeñas */
+@media (max-width: 767px) {
+  .container-px {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  header .container-px {
+    min-height: 64px;
+  }
+
+  /* Hero */
+  h1 {
+    font-size: clamp(2.35rem, 11vw, 4rem) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 7vw, 2.35rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  p {
+    overflow-wrap: break-word;
+  }
+
+  /* Buscador principal: vertical y cómodo en mobile */
+  form {
+    max-width: 100% !important;
+  }
+
+  form select,
+  form input,
+  form textarea {
+    font-size: 16px !important;
+  }
+
+  form button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Botones del hero: que no se deformen ni se monten */
+  main a[href="/buscar"],
+  main a[href="/oportunidades"],
+  main a[href="/publicar"] {
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Ticker de insights: mantener una sola línea sin romper ancho */
+  .ticker-pause {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .ticker {
+    gap: 2rem !important;
+    padding-right: 2rem !important;
+    will-change: transform;
+  }
+
+  .ticker a {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Cards y bloques: evitar desbordes sin cambiar el layout original */
+  [class*="rounded-3xl"],
+  [class*="rounded-2xl"] {
+    max-width: 100%;
+  }
+
+  /* Modales/dialogs: que entren en pantalla */
+  [role="dialog"],
+  .modal,
+  .dialog {
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .container-px {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  h1 {
+    font-size: clamp(2.15rem, 10.5vw, 3.3rem) !important;
+  }
+
+  /* En pantallas muy chicas, los CTAs del hero se ven mejor en columna */
+  main a[href="/buscar"],
+  main a[href="/oportunidades"],
+  main a[href="/publicar"] {
+    width: 100%;
+  }
+}
